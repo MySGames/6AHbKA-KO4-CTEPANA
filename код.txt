@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Банька коч Степана</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-touch-callout: none; }
+    body, html { width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', system-ui, sans-serif; background: #1a1a1a; color: #fff; }
+    #game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+    /* Главное меню */
+    .overlay {
+      position: fixed; inset: 0; z-index: 20;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at top, rgba(255,245,230,0.92), rgba(40,35,30,0.95));
+      padding: 20px; text-align: center;
+    }
+    .hidden { display: none !important; }
+    h1 {
+      font-size: 2rem; font-weight: 900; color: #fff;
+      text-shadow: 0 4px 15px rgba(0,0,0,0.6), 0 0 20px #ffb74d;
+      margin-bottom: 6px; letter-spacing: 1px;
+    }
+    .subtitle { color: #ffe0b2; font-size: 0.95rem; margin-bottom: 20px; font-weight: 600; }
+    .menu-box {
+      width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 10px;
+      background: rgba(0,0,0,0.45); padding: 18px; border-radius: 20px; backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .btn {
+      padding: 14px; border: none; border-radius: 14px; font-size: 1rem; font-weight: 800;
+      cursor: pointer; transition: transform 0.1s, opacity 0.2s; color: #fff;
+      background: linear-gradient(135deg, #ff9800, #f57c00);
+      box-shadow: 0 4px 12px rgba(245,124,0,0.4);
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-secondary { background: rgba(255,255,255,0.16); box-shadow: none; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-danger { background: linear-gradient(135deg, #e53935, #b71c1c);
